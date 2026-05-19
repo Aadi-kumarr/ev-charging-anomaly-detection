@@ -270,7 +270,7 @@ Potential challenges in real deployment:
 
 If additional time were available, several improvements could strengthen both performance and production readiness.
 
-1. More advanced anomaly detection models
+## 1. More advanced anomaly detection models
 
 I would compare Isolation Forest against:
 
@@ -283,7 +283,7 @@ Different methods may capture different anomaly patterns.
 
 ---
 
-2. Session-level feature engineering
+## 2. Session-level feature engineering
 
 Current features primarily operate at event level.
 
@@ -299,7 +299,7 @@ These may better capture anomalous charging behavior.
 
 ---
 
-3. Rolling and temporal features
+## 3. Rolling and temporal features
 
 Future features:
 
@@ -312,7 +312,7 @@ Such features could improve detection of gradual failures.
 
 ---
 
-4. Message log embeddings
+## 4. Message log embeddings
 
 The `message` column currently remains underutilized.
 
@@ -326,7 +326,7 @@ Text patterns may provide strong fault signals.
 
 ---
 
-5. Improved evaluation strategy
+## 5. Improved evaluation strategy
 
 Without labeled anomalies, evaluation relied on manual inspection and physical consistency checks.
 
@@ -339,7 +339,7 @@ Future work could include:
 
 ---
 
-6. Real-time deployment considerations
+## 6. Real-time deployment considerations
 
 For production NOC systems, I would explore:
 
@@ -351,7 +351,7 @@ For production NOC systems, I would explore:
 
 ---
 
-7. Explainability
+## 7. Explainability
 
 Operational teams benefit from interpretable alerts.
 

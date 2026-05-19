@@ -266,17 +266,102 @@ Potential challenges in real deployment:
 
 ---
 
-# 8. Future Improvements
+# 8. What I Would Improve With More Time
 
-Potential improvements include:
+If additional time were available, several improvements could strengthen both performance and production readiness.
 
-1. Autoencoders
-2. Session-level aggregation
-3. Rolling statistics
-4. Message embeddings from charger logs
-5. Streaming anomaly detection
-6. Dynamic thresholds
-7. Ensemble anomaly detection methods
+1. More advanced anomaly detection models
+
+I would compare Isolation Forest against:
+
+- Autoencoders
+- One-Class SVM
+- Deep SVDD
+- Ensemble anomaly detection approaches
+
+Different methods may capture different anomaly patterns.
+
+---
+
+2. Session-level feature engineering
+
+Current features primarily operate at event level.
+
+Additional session-level features could include:
+
+- Total session energy
+- Session duration statistics
+- Number of events per session
+- Session power variability
+- Charging efficiency metrics
+
+These may better capture anomalous charging behavior.
+
+---
+
+3. Rolling and temporal features
+
+Future features:
+
+- Rolling averages
+- Rolling standard deviations
+- Recent station behavior trends
+- Temporal drift indicators
+
+Such features could improve detection of gradual failures.
+
+---
+
+4. Message log embeddings
+
+The `message` column currently remains underutilized.
+
+Potential improvements:
+
+- TF-IDF representations
+- Sentence embeddings
+- LLM-based semantic representations
+
+Text patterns may provide strong fault signals.
+
+---
+
+5. Improved evaluation strategy
+
+Without labeled anomalies, evaluation relied on manual inspection and physical consistency checks.
+
+Future work could include:
+
+- Synthetic anomaly injection
+- Expert labeling
+- Benchmark datasets
+- Precision/recall analysis
+
+---
+
+6. Real-time deployment considerations
+
+For production NOC systems, I would explore:
+
+- Streaming inference pipelines
+- Drift monitoring
+- Dynamic thresholding
+- Alert prioritization
+- Retraining mechanisms
+
+---
+
+7. Explainability
+
+Operational teams benefit from interpretable alerts.
+
+Future improvements:
+
+- Feature importance analysis
+- SHAP explanations
+- Root-cause summaries for anomalies
+
+This would improve trust and usability.
 
 ---
 

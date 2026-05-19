@@ -8,12 +8,7 @@ def add_energy_rate(df):
     """
 
     df["energy_per_sec"] = (
-        df["energy_kwh"]
-        /
-        (
-            df["duration_sec"]
-            + 1e-6
-        )
+        df["energy_kwh"]/(df["duration_sec"]+ 1e-6)
     )
 
     return df
@@ -25,12 +20,7 @@ def add_power_temp_ratio(df):
     """
 
     df["power_temp_ratio"] = (
-        df["power_kw"]
-        /
-        (
-            df["temperature_c"]
-            + 1e-6
-        )
+        df["power_kw"]/(df["temperature_c"]+ 1e-6)
     )
 
     return df
@@ -44,7 +34,6 @@ def add_station_voltage_zscore(df):
         .transform("mean")
     )
 
-
     station_std = (
         df.groupby(
             "station_id"
@@ -52,68 +41,27 @@ def add_station_voltage_zscore(df):
         .transform("std")
     )
 
-
     df["voltage_station_zscore"] = (
 
-        (
-            df["voltage"]
-            -
-            station_mean
-        )
-
-        /
-
-        (
-            station_std
-            +
-            1e-6
-        )
-
+        (df["voltage"]-station_mean)/(station_std+1e-6)
     )
-
 
     return df
 
 def engineer_features(df):
-
     df = add_energy_rate(df)
-
     df = add_power_temp_ratio(df)
-
     df = add_station_voltage_zscore(df)
 
     return df
 
 if __name__ == "__main__":
 
-    df = preprocess_data(
-        "data/raw/charging_logs.csv"
-    )
-
-
-    df = engineer_features(
-        df
-    )
-
-
+    df = preprocess_data("data/raw/charging_logs.csv")
+    df = engineer_features(df)
     df.to_csv(
-
         "data/processed/engineered_features.csv",
-
         index=False
-
     )
-
-
-    print(
-
-        "Saved engineered features"
-
-    )
-
-
-    print(
-
-        df.shape
-
-    )
+    print("Saved engineered features")
+    print(df.shape)

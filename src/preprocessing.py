@@ -13,15 +13,12 @@ def load_data(filepath):
     """
 
     df = pd.read_csv(filepath)
-
     return df
-
 
 def process_timestamp(df):
     """
     Convert timestamp and create time features
     """
-
     df["timestamp"] = pd.to_datetime(
         df["timestamp"]
     )
@@ -48,11 +45,9 @@ def handle_missing_values(df):
     """
     Fill missing values
     """
-
     numeric_cols = df.select_dtypes(
         include=np.number
     ).columns
-
 
     df[numeric_cols] = (
         df[numeric_cols]
@@ -75,7 +70,6 @@ def handle_missing_values(df):
 
     return df
 
-
 def preprocess_data(filepath):
     """
     Complete preprocessing pipeline
@@ -95,17 +89,11 @@ def preprocess_data(filepath):
 
     return df
 
-
 if __name__ == "__main__":
-
-    df = preprocess_data(
-        "data/raw/charging_logs.csv"
-    )
+    df = preprocess_data("data/raw/charging_logs.csv")
 
     print(
         df.head()
     )
 
-    print(
-        df.shape
-    )
+    print(df.shape)
